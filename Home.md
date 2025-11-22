@@ -1,21 +1,35 @@
 # TroubleShooting 
 Auteur(s) : JUNION Benjamin
 Date : 22-11-2025
-Usage des IAGs : 
-Note : Si vous utilisez une IAG pour autre chose que la correction orthographique ou la formulation (ex : rédaction, aide à la résolution de problème, ...), vous devez insérer à la fin de votre rapport un compte-rendu de cet usage (ex : prompts + réponses).
+Usage des IAGs : /
+Situation 1
 
-1. Bug Report
-Un bug report permet à l'utilisateur de documenter un problème afin que ceux qui s'occuperont de le résoudre disposent de suffisamment d'informations pour pouvoir reproduire le bug dans leur propre environnement de test.
+## Bug Report
 
-Il doit donc contenir les informations suivantes :
+Le directeur se plaint de ne pas avoir d'accès à internet ou à d'autres services de son entreprise. 
 
-Description du système sur lequel le bug s'est produit (quel OS dans quelle version, quel logiciel dans quelle version, etc.).
-Les circonstances dans lesquelles le bug s'est produit (quelles étapes pour arriver au bug? Quels inputs?)
-Le bug observé : description du résultat obtenu par rapport au résultat normalement attendu.
-2. Collecte des symptômes
-Après la description du bug vient la phase d'enquête. Vous devez récolter un maximum d'indices pour faire la lumière sur le problème rencontré. Pour cela, à vous d'utiliser les bons outils !
+Au lancement du service dhcp avec la commande _**dhcpd -d**_ tout semble bien se passer
+<img width="797" height="465" alt="image" src="https://github.com/user-attachments/assets/27a1c6ef-c1a1-4042-b8b9-12beeb36ddb0" />
+J'utilise netstat -nltpu pour vérifier que le service est bel et bien : 
+<img width="803" height="148" alt="image" src="https://github.com/user-attachments/assets/33443fa4-2454-42d0-9585-8b62ed07342b" />
+Le service est en cours
+Verification sur le pc de direction l'adressage ip du service dhcp au moyen de la commande _**ip a**_ .
+<img width="814" height="353" alt="image" src="https://github.com/user-attachments/assets/f9795999-157f-490b-bdac-86f567e5c3fa" />
+L'adressage ip est correcte.
+On tente de _**ping**_ internet : 
+<img width="2055" height="246" alt="image" src="https://github.com/user-attachments/assets/1c1da78b-353e-400e-966c-9a1aaadc1c69" />
+La trace wireshark semble correcte et on reçoit bel et bien une réponse de l'exterieur.
 
-Dans ce rapport, pour chaque outil utilisé :
+Lançons le service DNS :
+<img width="806" height="499" alt="image" src="https://github.com/user-attachments/assets/6cbd5aa1-6711-4227-8381-00b8b0b8081d" />
+On tente de _**ping www.google.com**_ : 
+<img width="667" height="47" alt="image" src="https://github.com/user-attachments/assets/e1f6a640-f188-45eb-800b-7267bb9394d3" />
+
+Résultat observé : 
+- Les pcs du réseau savent accéder à internet mais ne savent pas résoudre les adresses
+Résultat attendu : 
+- On aimerait que les pcs accèdent à internet et sachent résoudre les adresses données
+
 
 Nommez-le
 Indiquez sur quelle machine (ou lien) vous l'utilisez, et avec quels paramètres
