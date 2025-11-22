@@ -33,6 +33,7 @@ On tente de _**ping www.google.com**_ :
 
 Résultat observé : 
 - Les pcs du réseau savent accéder à internet mais ne savent pas résoudre les adresses
+
 Résultat attendu : 
 - On aimerait que les pcs accèdent à internet et sachent résoudre les adresses données
 
