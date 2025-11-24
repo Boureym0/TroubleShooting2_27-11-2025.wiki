@@ -68,7 +68,3 @@ Dorénavant, lorsqu'on ping www.google.com depuis le pc de direction nous accedo
 
 <img width="884" height="248" alt="image" src="https://github.com/user-attachments/assets/feb885b0-271f-4751-82fe-034790b91b4c" />
 
-
-Validez votre résolution :
-donnez les commandes à utiliser pour prouver que le bug est résolu.
-montrer une preuve (screenshot) que c'est bien le cas
