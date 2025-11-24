@@ -38,42 +38,33 @@ Résultat attendu :
 - On aimerait que les pcs accèdent à internet et sachent résoudre les adresses données
 
 
-Nommez-le
-Indiquez sur quelle machine (ou lien) vous l'utilisez, et avec quels paramètres
-Indiquez quel serait le résultat que vous obtiendriez en situation normale (= output attendu)
-Donnez l'output obtenu (screenshot ou output textuel selon les circonstances)
-Indiquez ce que vous déduisez de cet output (comparaison output attendu/output obtenu + analyse)
-Liste des outils :
-Dans le cadre de ce cours, vous devez autant que possible utiliser systématiquement :
+## 3. Identification et description du problème
 
-Wireshark,
-netstat,
-les logs du/des services concernés
-Selon les cas, vous pourriez aussi utiliser :
+Le problème lié à ce troubleshooting devrait venir de la résolution D?S d'une adresse donnée. 
+Je vérifie l'addresse ip du serveur DNS et tente un ping depuis l'ordinateur de direction pour vérifier si le serveur est joignable
+<img width="156" height="28" alt="image" src="https://github.com/user-attachments/assets/f5035f63-b1a5-4e2d-b889-af6b3b3e8755" />
+<img width="615" height="147" alt="image" src="https://github.com/user-attachments/assets/4b83baba-37b1-4219-9860-e08b4be8e87b" />
 
-ping,
-traceroute,
-ip a,
-dig/nslookup,
-affichage de fichiers systèmes,
-nmap, ...
-Note : Au stade actuel, vous ne devez toujours pas aller examiner les fichiers de configuration. Ce sont vos déductions qui vous indiqueront où regarder dans les configs.
+J'utilise la commande dig pour vérifier si le serveur DNS répond correctement, avec une erreur ou ne réponds pas
+<img width="787" height="184" alt="image" src="https://github.com/user-attachments/assets/bcd3a366-1ce1-4326-820d-41294e7c758c" />
 
-3. Identification et description du problème
-Sur base de vos indices, vous devriez à présent arriver à comprendre le problème.
+La ligne d'erreur _**WARNING : Recursion requested but not available**_ nous indique qu'il ya un problème au niveau de la récursion dans le fichier de configuration. On demande la recursion mais celle-ci n'est pas disponible.
 
-Décrivez et expliquez, sur base d'une synthèse des indices récoltés et des conclusions que vous en avez tiré, une hypothèse expliquant le bug observé. Il doit y avoir un lien clair entre les indices et l'hypothèse.
-Exemple fictif et non technique :
+Je me rends dans le fichier de configuration afin de confirmer mon hypothèse 
 
-Mon "bug" est la disparition du chocolat de l'armoire à friandise alors qu'il y avait une tablette complète une heure plus tôt.
-J'investigue et récolte un indice : mon fils a du chocolat sur le visage
-Hypothèse : mon fils a mangé le chocolat.
-Ici, le lien entre l'indice observé et l'hypothèse est assez évident.
-Votre hypothèse devrait vous indiquer une erreur probable dans les configurations. Allez à présent vérifier dans les fichiers de configuration si elle est correcte.
+<img width="669" height="299" alt="image" src="https://github.com/user-attachments/assets/7b5747f7-6bf8-4483-85c7-b4efc64931f7" />
+
+
+La ligne _**allow-recursion**_ est bien présente et semble bien configurer mais celle-ci n'a aucune important si la ligne _**recursion yes;**_ n'est pas présente.
+
+<img width="591" height="321" alt="image" src="https://github.com/user-attachments/assets/98ddd532-78a6-46b6-8ea1-563922e1ba84" />
+
+
 4. Proposition de solution
-Une fois le problème identifié, il faut le corriger.
 
-Expliquez les changements effectués pour rétablir l'état attendu du système.
+
+<img width="591" height="321" alt="image" src="https://github.com/user-attachments/assets/98ddd532-78a6-46b6-8ea1-563922e1ba84" />
+
 Validez votre résolution :
 donnez les commandes à utiliser pour prouver que le bug est résolu.
 montrer une preuve (screenshot) que c'est bien le cas
