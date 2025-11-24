@@ -55,15 +55,12 @@ Je me rends dans le fichier de configuration afin de confirmer mon hypothèse
 <img width="669" height="299" alt="image" src="https://github.com/user-attachments/assets/7b5747f7-6bf8-4483-85c7-b4efc64931f7" />
 
 
-La ligne _**allow-recursion**_ est bien présente et semble bien configurer mais celle-ci n'a aucune important si la ligne _**recursion yes;**_ n'est pas présente.
-
-<img width="591" height="321" alt="image" src="https://github.com/user-attachments/assets/98ddd532-78a6-46b6-8ea1-563922e1ba84" />
 
 
 4. Proposition de solution
 
+<img width="884" height="248" alt="image" src="https://github.com/user-attachments/assets/feb885b0-271f-4751-82fe-034790b91b4c" />
 
-<img width="591" height="321" alt="image" src="https://github.com/user-attachments/assets/98ddd532-78a6-46b6-8ea1-563922e1ba84" />
 
 Validez votre résolution :
 donnez les commandes à utiliser pour prouver que le bug est résolu.
