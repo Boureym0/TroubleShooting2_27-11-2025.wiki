@@ -1,8 +1,12 @@
 # TroubleShooting 
 Auteur(s) : JUNION Benjamin
+
 Date : 22-11-2025
+
 Usage des IAGs : /
+
 Situation 1
+
 
 ## Bug Report
 
